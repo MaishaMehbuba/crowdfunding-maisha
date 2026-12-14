@@ -420,7 +420,7 @@ Every table uses `id INT AUTO_INCREMENT PRIMARY KEY`. Key foreign key rules:
 
 ## 10. Environment Variable Configuration
 
-Copy `.env.example` to `.env` inside `Crowdfunding-server-main/Crowdfunding-server-main/`:
+Copy `.env.example` to `.env` inside `backend/`:
 
 ```env
 PORT=5000
@@ -453,7 +453,7 @@ EMAIL_FROM="Founded" <no-reply@founded.app>
 ## 11. Backend Installation
 
 ```bash
-cd Crowdfunding-server-main/Crowdfunding-server-main
+cd backend
 npm install
 ```
 
@@ -469,7 +469,7 @@ npm run seed:campaigns
 ## 12. Frontend Installation
 
 ```bash
-cd Crowdfunding-client-main/Crowdfunding-client-main
+cd frontend
 npm install
 ```
 
@@ -486,13 +486,13 @@ VITE_API_URL=http://localhost:5000
 1. Start MySQL 8+ and verify `crowdfunding` schema is initialized.
 2. Start the backend server:
    ```bash
-   cd Crowdfunding-server-main/Crowdfunding-server-main
+   cd backend
    npm run dev
    ```
    Verify `GET http://localhost:5000/health` returns `{ "status": "ok", "database": "mysql", ... }`.
 3. In a second terminal, start the frontend Vite dev server:
    ```bash
-   cd Crowdfunding-client-main/Crowdfunding-client-main
+   cd frontend
    npm run dev
    ```
 4. Open `http://localhost:5173` in your browser.
