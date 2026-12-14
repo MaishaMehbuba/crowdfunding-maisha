@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+
+body {
+  @apply bg-paper text-ink font-body transition-colors duration-300;
+  overflow-x: hidden;
+}
+
+.dark body { @apply bg-[#0B1712] text-paper; }
+
+/* Reusable surface classes so pages stay light/dark consistent without repeating utility soup */
+.surface { @apply border border-ink/10 bg-white shadow-sm dark:border-paper/10 dark:bg-forest-light; }
+.surface-muted { @apply bg-paper dark:bg-[#0B1712]; }
+.text-muted { @apply text-ink/60 dark:text-paper/60; }
+.input-field { @apply w-full rounded-lg border border-ink/15 dark:border-paper/15 bg-white dark:bg-forest-light px-4 py-2.5 text-ink dark:text-paper placeholder:text-ink/40 dark:placeholder:text-paper/40 focus-ring; }
+
+h1, h2, h3, h4 { @apply font-display; }
+
+::selection { background: #C99A43; color: #0E2B22; }
+
+/* Signature element: ticket-stub funding meter with torn perforated edges */
+.ticket {
+  position: relative;
+  background: #0E2B22;
+  border-radius: 4px;
+}
+.ticket::before, .ticket::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 10px;
+  background-image: radial-gradient(circle at 10px 0, transparent 6px, #F5F1E6 6.5px);
+  background-size: 20px 10px;
+  background-repeat: repeat-x;
+}
+.ticket::before { top: -1px; transform: rotate(180deg); }
+.ticket::after { bottom: -1px; }
+
+.meter-track {
+  @apply relative h-2 w-full rounded-full bg-forest-light overflow-hidden;
+}
+.meter-fill {
+  @apply absolute inset-y-0 left-0 rounded-full bg-gold;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #C99A43;
+  outline-offset: 2px;
+}
+
+.hero-aurora {
+  background-image:
+    radial-gradient(circle at 72% 35%, rgba(201, 154, 67, 0.16), transparent 26rem),
+    radial-gradient(circle at 8% 86%, rgba(79, 122, 91, 0.25), transparent 22rem);
+}
+
+.hero-grid {
+  background-image: linear-gradient(rgba(245, 241, 230, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 241, 230, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.hero-orbit { animation: orbit-pulse 7s ease-in-out infinite; }
+
+@keyframes orbit-pulse {
+  50% { transform: translateY(-50%) scale(1.08) rotate(8deg); opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px; }
+  .ticket::before, .ticket::after { background-size: 16px 10px; }
+}
