@@ -1,0 +1,9 @@
+{
+  "name": "Founded — Crowdfunding for meaningful ideas",
+  "short_name": "Founded",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f1e6",
+  "theme_color": "#0e2b22",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
